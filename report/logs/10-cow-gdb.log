@@ -1,0 +1,38 @@
+0x0000000000001000 in ?? ()
+Hardware assisted breakpoint 1 at 0xffffffffc0203a38: file kern/mm/vmm.c, line 224.
+Hardware assisted breakpoint 2 at 0xffffffffc0203a38: file kern/mm/vmm.c, line 224.
+
+Breakpoint 1, resolve_cow (mm=0xffffffffc04d05a0, addr=8396800) at kern/mm/vmm.c:224
+224	    struct vma_struct *vma = find_vma(mm, addr);
+Child store, pid=3 address=0x802000
+Parent and child before:
+  ppn=0x804db W=0 COW=1 ref=2
+  ppn=0x804db W=0 COW=1 ref=2
+0xffffffffc0200c72 in exception_handler (tf=0xffffffffc04e3ee0) at kern/trap/trap.c:114
+114	            ret = resolve_cow(current->mm, tf->tval);
+Value returned is $1 = 0
+Parent and child after:
+  ppn=0x804db W=0 COW=1 ref=1
+  ppn=0x804eb W=1 COW=0 ref=1
+
+Breakpoint 2, resolve_cow (mm=mm@entry=0xffffffffc04d0370, addr=addr@entry=8392704) at kern/mm/vmm.c:224
+224	    struct vma_struct *vma = find_vma(mm, addr);
+Kernel copyout, pid=2 address=0x801000
+#0  resolve_cow (mm=mm@entry=0xffffffffc04d0370, addr=addr@entry=8392704) at kern/mm/vmm.c:224
+#1  0xffffffffc0203ca0 in copy_to_user (mm=0xffffffffc04d0370, dst=dst@entry=0x801000, src=src@entry=0xffffffffc04d0798, len=len@entry=4) at kern/mm/vmm.c:291
+#2  0xffffffffc0204c16 in do_wait (pid=4, code_store=0x801000) at kern/process/proc.c:520
+  ppn=0x804da W=0 COW=1 ref=2
+0xffffffffc0203ca0 in copy_to_user (mm=0xffffffffc04d0370, dst=dst@entry=0x801000, src=src@entry=0xffffffffc04d0798, len=len@entry=4) at kern/mm/vmm.c:291
+291	            if ((*pte & PTE_COW) && resolve_cow(mm, addr) != 0)
+Value returned is $2 = 0
+  ppn=0x804ec W=1 COW=0 ref=1
+
+Breakpoint 1, resolve_cow (mm=0xffffffffc04d0370, addr=8396800) at kern/mm/vmm.c:224
+224	    struct vma_struct *vma = find_vma(mm, addr);
+Sole owner store, pid=2 address=0x802000
+  ppn=0x804db W=0 COW=1 ref=1
+0xffffffffc0200c72 in exception_handler (tf=0xffffffffc04d5ee0) at kern/trap/trap.c:114
+114	            ret = resolve_cow(current->mm, tf->tval);
+Value returned is $3 = 0
+  ppn=0x804db W=1 COW=0 ref=1
+[Inferior 1 (process 1) detached]

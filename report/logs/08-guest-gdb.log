@@ -1,0 +1,27 @@
+add symbol table from file "obj/__user_exit.out"
+0x0000000000001000 in ?? ()
+Hardware assisted breakpoint 1 at 0x800136: file user/libs/syscall.c, line 15.
+
+Breakpoint 1, syscall (arg5=0, arg4=0, arg3=0, arg2=0, arg1=73, number=30) at user/libs/syscall.c:15
+15	    asm volatile("ecall" : "+r"(a0) : "r"(a1), "r"(a2), "r"(a3),
+User ecall: pc=0x800136 SYS=30 arg1=73
+=> 0x800136 <sys_putc+12>:	ecall
+0xffffffffc0200d34 in __alltraps () at kern/trap/trapentry.S:120
+120	    SAVE_ALL
+Trap entry: pc=0xffffffffc0200d34 sepc=0x800136 scause=8
+Hardware assisted breakpoint 2 at 0x8000da: syscall. (6 locations)
+
+Breakpoint 2, syscall () at kern/syscall/syscall.c:78
+78	    struct pushregs *regs = &current->tf->gpr;
+Dispatcher: tf.epc=0x80013a tf.a0=30
+Hardware assisted breakpoint 3 at 0xffffffffc0200dfa: file kern/trap/trapentry.S, line 131.
+
+Breakpoint 3, __trapret () at kern/trap/trapentry.S:131
+131	    sret
+Before sret: pc=0xffffffffc0200dfa sepc=0x80013a sstatus=0x8000000000046020 a0=0
+=> 0xffffffffc0200dfa <__trapret+90>:	sret
+sys_putc (c=73) at user/libs/syscall.c:17
+17	    return (int)a0;
+Resumed user: pc=0x80013a a0=0
+=> 0x80013a <sys_putc+16>:	sext.w	a0,a0
+[Inferior 1 (process 1) detached]

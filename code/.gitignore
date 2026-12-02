@@ -1,0 +1,5 @@
+/bin/
+/obj/
+/.gdb.in
+/.qemu.out
+/projlab5-handin.tar.gz
