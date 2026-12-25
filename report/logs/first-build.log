@@ -1,0 +1,39 @@
++ cc kern/init/entry.S
++ cc kern/init/init.c
++ cc kern/libs/readline.c
++ cc kern/libs/stdio.c
++ cc kern/debug/kdebug.c
++ cc kern/debug/kmonitor.c
++ cc kern/debug/panic.c
++ cc kern/driver/clock.c
++ cc kern/driver/console.c
++ cc kern/driver/dtb.c
++ cc kern/driver/intr.c
++ cc kern/driver/picirq.c
++ cc kern/trap/trap.c
++ cc kern/trap/trapentry.S
++ cc kern/mm/default_pmm.c
++ cc kern/mm/kmalloc.c
++ cc kern/mm/pmm.c
++ cc kern/mm/vmm.c
+kern/trap/trap.c: In function 'interrupt_handler':
+kern/trap/trap.c:93:13: error: 'current' undeclared (first use in this function)
+   93 |         if (current != NULL)
+      |             ^~~~~~~
+kern/trap/trap.c:93:13: note: each undeclared identifier is reported only once for each function it appears in
+kern/trap/trap.c: In function 'exception_handler':
+kern/trap/trap.c:110:32: error: 'current' undeclared (first use in this function)
+  110 |     if (!trap_in_kernel(tf) && current != NULL)
+      |                                ^~~~~~~
+kern/trap/trap.c:119:9: warning: implicit declaration of function 'do_exit' [-Wimplicit-function-declaration]
+  119 |         do_exit(ret);
+      |         ^~~~~~~
+kern/trap/trap.c: In function 'trap':
+kern/trap/trap.c:147:9: error: 'current' undeclared (first use in this function)
+  147 |     if (current == NULL)
+      |         ^~~~~~~
+kern/trap/trap.c:163:34: error: 'PF_EXITING' undeclared (first use in this function)
+  163 |             if (current->flags & PF_EXITING)
+      |                                  ^~~~~~~~~~
+make: *** [Makefile:172: obj/kern/trap/trap.o] Error 1
+make: *** Waiting for unfinished jobs....

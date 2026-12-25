@@ -1,0 +1,6 @@
+gcc -std=gnu99 -Wall -fno-builtin -D__riscv_xlen=64 -Ikern/debug/ -Ikern/driver/ -Ikern/trap/ -Ikern/mm/ -Ikern/libs/ -Ikern/sync/ -Ikern/fs/ -Ikern/process -Ikern/schedule -Ikern/syscall -Ilibs/ \
+	tools/check_sched.c kern/schedule/default_sched.c kern/schedule/default_sched_stride.c -o obj/check-sched
+RR: empty, FIFO order, leftover/refilled slice and zero tick PASS
+Stride: wrap order, zero/maximum weight and returning sleeper PASS
+Stride 40 slices: 4 6 8 10 12
+Stride 400 slices: 28 54 80 106 132

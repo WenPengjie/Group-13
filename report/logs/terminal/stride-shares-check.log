@@ -1,0 +1,4 @@
+RR: empty, FIFO order, leftover/refilled slice and zero tick PASS
+Stride: wrap order, zero/maximum weight and returning sleeper PASS
+Stride 40 slices: 4 6 8 10 12
+Stride 400 slices: 28 54 80 106 132
